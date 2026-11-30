@@ -6,6 +6,7 @@ const cors = require('cors');
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use(express.static(__dirname));
 
 const server = http.createServer(app);
 const wss = new WebSocket.Server({ server });
@@ -27,7 +28,6 @@ app.post('/api/notify', (req, res) => {
     return res.status(400).send('缺少 storeName');
   }
 
-  // 將釘釘傳來的完整資料（包含 storeName 與 isTimeout）原封不動轉發給網頁
   const messageStr = JSON.stringify(payload);
   wss.clients.forEach((client) => {
     if (client.readyState === WebSocket.OPEN) {
